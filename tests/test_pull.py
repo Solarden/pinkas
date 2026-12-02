@@ -58,7 +58,7 @@ def test_a_source_failure_is_rechecked_against_the_probe(conn, owner, log, monke
     answers = iter([False, asleep_after])
     monkeypatch.setattr(pull, "asleep", lambda probe: next(answers))
 
-    assert pull.run(conn, "false", "piec:22", log) == code
+    assert pull.run(conn, "false", "host.invalid:22", log) == code
     assert state(owner) == states
 
     assert log == logged
